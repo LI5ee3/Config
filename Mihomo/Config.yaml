@@ -1,0 +1,790 @@
+# ===== 基础设置 =====
+mixed-port: 7890
+allow-lan: false
+bind-address: "*"
+mode: rule
+log-level: info
+ipv6: true
+find-process-mode: strict
+unified-delay: true
+tcp-concurrent: true
+global-client-fingerprint: chrome
+
+external-controller: 127.0.0.1:9090
+secret: ""
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+geodata-mode: false
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  mmdb: "https://gh.5993.top/raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-only-cn-private.mmdb"
+  asn: "https://gh.5993.top/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/GeoLite2-ASN.mmdb"
+
+# ===== TUN 模式 =====
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: false
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+
+# ===== 域名嗅探 =====
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "+.lan"
+    - "+.local"
+    - "Mijia Cloud"
+    - "localhost.ptlogin2.qq.com"
+
+# ===== DNS =====
+dns:
+  enable: true
+  ipv6: true
+  use-hosts: true
+  use-system-hosts: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  fake-ip-filter:
+    - "*.lan"
+    - "*.localdomain"
+    - "*.example"
+    - "*.invalid"
+    - "*.localhost"
+    - "*.test"
+    - "*.local"
+    - "*.home.arpa"
+    - "localhost"
+    - "time.*.com"
+    - "time.*.gov"
+    - "time.*.edu.cn"
+    - "time.*.apple.com"
+    - "time1.*.com"
+    - "time2.*.com"
+    - "time3.*.com"
+    - "time4.*.com"
+    - "time5.*.com"
+    - "time6.*.com"
+    - "time7.*.com"
+    - "ntp.*.com"
+    - "ntp1.*.com"
+    - "ntp2.*.com"
+    - "ntp3.*.com"
+    - "ntp4.*.com"
+    - "ntp5.*.com"
+    - "ntp6.*.com"
+    - "ntp7.*.com"
+    - "*.time.edu.cn"
+    - "*.ntp.org.cn"
+    - "+.pool.ntp.org"
+    - "time1.cloud.tencent.com"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "msftconnecttest.com"
+    - "msftncsi.com"
+    - "captive.apple.com"
+    - "+.srv.nintendo.net"
+    - "+.stun.playstation.net"
+    - "xbox.*.microsoft.com"
+    - "+.xboxlive.com"
+    - "+.battlenet.com.cn"
+    - "+.battlenet.com"
+    - "+.blzstatic.cn"
+    - "+.battle.net"
+    - "stun.ugreengroup.com"
+    - "+.pub.3gppnetwork.org"
+    - "+.t-mobile.com"
+    - "stun.*.*"
+    - "stun.*.*.*"
+    - "+.stun.*.*"
+    - "+.stun.*.*.*"
+    - "+.stun.*.*.*.*"
+    - "stun.l.google.com"
+    - "lens.l.google.com"
+    - "localhost.ptlogin2.qq.com"
+    - "localhost.sec.qq.com"
+    - "music.163.com"
+    - "*.music.163.com"
+    - "*.126.net"
+    - "musicapi.taihe.com"
+    - "music.taihe.com"
+    - "songsearch.kugou.com"
+    - "trackercdn.kugou.com"
+    - "*.kuwo.cn"
+    - "y.qq.com"
+    - "*.y.qq.com"
+    - "streamoc.music.tc.qq.com"
+    - "mobileoc.music.tc.qq.com"
+    - "isure.stream.qqmusic.qq.com"
+    - "dl.stream.qqmusic.qq.com"
+    - "aqqmusic.tc.qq.com"
+    - "amobile.music.tc.qq.com"
+    - "*.music.migu.cn"
+    - "music.migu.cn"
+    - "*.mcdn.bilivideo.cn"
+    - "+.ipv6.microsoft.com"
+    - "+.wotgame.cn"
+    - "+.wggames.cn"
+    - "+.wowsgame.cn"
+    - "+.wargaming.net"
+    - "proxy.golang.org"
+    - "+.media.dssott.com"
+    - "+.pvp.net"
+
+# ===== 代理节点 =====
+# 注：Snell v6 需要 Mihomo v1.19.34+（FlClash v0.9.4+）
+proxies:
+  - name: "🇺🇸 RackNerd_Snell"
+    type: snell
+    server: example.com
+    port: 10001
+    psk: YOUR_SNELL_PSK
+    version: 6
+    mode: default
+    reuse: true
+    udp: true
+    ip-version: ipv4
+  - name: "🇺🇸 RackNerd_SS"
+    type: ss
+    server: example.com
+    port: 10002
+    cipher: chacha20-ietf-poly1305
+    password: YOUR_SS_PASSWORD
+    udp: true
+    ip-version: ipv4
+    dialer-proxy: "🇺🇲 美国节点"
+  - name: "🇭🇰 香港 01"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇭🇰 香港 02"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇭🇰 香港 03"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇨🇳 台湾 01"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇨🇳 台湾 02"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇨🇳 台湾 03"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇸🇬 新加坡 01"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇸🇬 新加坡 02"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇸🇬 新加坡 03"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇯🇵 日本 01"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇯🇵 日本 02"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇯🇵 日本 03"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇺🇲 美国 01"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇺🇲 美国 02"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+  - name: "🇺🇲 美国 03"
+    type: trojan
+    server: example.com
+    port: 443
+    password: YOUR_TROJAN_PASSWORD
+    sni: example.com
+    skip-cert-verify: true
+    udp: true
+
+# ===== 策略组 =====
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🇺🇲 美国节点"
+      - "🇯🇵 日本节点"
+      - "🇹🇼 台湾节点"
+      - "🇸🇬 新加坡节点"
+      - "🀄️ 大陆直连"
+
+  - name: "苹果服务"
+    type: select
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🇺🇲 美国节点"
+      - "🀄️ 大陆直连"
+
+  - name: "OneDrive"
+    type: select
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🀄️ 大陆直连"
+
+  - name: "Paypal"
+    type: select
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🇺🇲 美国节点"
+      - "🀄️ 大陆直连"
+
+  - name: "Steam"
+    type: select
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🀄️ 大陆直连"
+
+  - name: "游戏平台"
+    type: select
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🀄️ 大陆直连"
+
+  - name: "电商平台"
+    type: select
+    proxies:
+      - "🇭🇰 香港节点"
+      - "🇯🇵 日本节点"
+      - "🀄️ 大陆直连"
+
+  # > 底层地区自动测速组（隐藏）
+  - name: "🇭🇰 香港节点"
+    type: url-test
+    proxies:
+      - "🇭🇰 香港 01"
+      - "🇭🇰 香港 02"
+      - "🇭🇰 香港 03"
+    url: http://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    timeout: 4000
+    tolerance: 50
+    lazy: true
+    hidden: true
+
+  - name: "🇺🇲 美国节点"
+    type: url-test
+    proxies:
+      - "🇺🇲 美国 01"
+      - "🇺🇲 美国 02"
+      - "🇺🇲 美国 03"
+    url: http://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    timeout: 4000
+    tolerance: 50
+    lazy: true
+    hidden: true
+
+  - name: "🇯🇵 日本节点"
+    type: url-test
+    proxies:
+      - "🇯🇵 日本 01"
+      - "🇯🇵 日本 02"
+      - "🇯🇵 日本 03"
+    url: http://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    timeout: 4000
+    tolerance: 50
+    lazy: true
+    hidden: true
+
+  - name: "🇹🇼 台湾节点"
+    type: url-test
+    proxies:
+      - "🇨🇳 台湾 01"
+      - "🇨🇳 台湾 02"
+      - "🇨🇳 台湾 03"
+    url: http://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    timeout: 4000
+    tolerance: 50
+    lazy: true
+    hidden: true
+
+  - name: "🇸🇬 新加坡节点"
+    type: url-test
+    proxies:
+      - "🇸🇬 新加坡 01"
+      - "🇸🇬 新加坡 02"
+      - "🇸🇬 新加坡 03"
+    url: http://connectivitycheck.gstatic.com/generate_204
+    interval: 300
+    timeout: 4000
+    tolerance: 50
+    lazy: true
+    hidden: true
+
+  - name: "🀄️ 大陆直连"
+    type: select
+    proxies:
+      - DIRECT
+    hidden: true
+
+  - name: "网络净化"
+    type: select
+    proxies:
+      - REJECT
+    hidden: true
+
+# ===== 规则集 =====
+rule-providers:
+  Lan:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Lan.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan_No_Resolve.yaml
+    interval: 86400
+
+  Adobe:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Adobe.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Adobe/Adobe.yaml
+    interval: 86400
+
+  MyDIRECT:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/MyDIRECT.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/DIRECT.list
+    interval: 86400
+
+  MySG:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/MySG.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/SG.list
+    interval: 86400
+
+  MyUS:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/MyUS.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/US.list
+    interval: 86400
+
+  MyHK:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/MyHK.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/HK.list
+    interval: 86400
+
+  TMobile:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/TMobile.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/T_Mobile.list
+    interval: 86400
+
+  AppleIntelligence:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/AppleIntelligence.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/Apple_Intelligence.list
+    interval: 86400
+
+  AppleDownload:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/AppleDownload.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/Apple_Download.list
+    interval: 86400
+
+  iCloud:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/iCloud.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloud/iCloud.yaml
+    interval: 86400
+
+  Apple:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Apple.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple_Classical_No_Resolve.yaml
+    interval: 86400
+
+  XboxDownload:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/XboxDownload.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/Xbox_Download.list
+    interval: 86400
+
+  GameDownload:
+    type: http
+    behavior: domain
+    format: text
+    path: ./ruleset/GameDownload.txt
+    url: https://ruleset.skk.moe/Clash/domainset/game-download.txt
+    interval: 86400
+
+  SteamCN:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/SteamCN.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SteamCN/SteamCN.yaml
+    interval: 86400
+
+  PrivateTracker:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/PrivateTracker.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrivateTracker/PrivateTracker_No_Resolve.yaml
+    interval: 86400
+
+  Download:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Download.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Download/Download.yaml
+    interval: 86400
+
+  Anthropic:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Anthropic.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/clash/anthropic.yaml
+    interval: 86400
+
+  GoogleAI:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/GoogleAI.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/clash/google-ai.yaml
+    interval: 86400
+
+  OpenAI:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/OpenAI.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/clash/openai.yaml
+    interval: 86400
+
+  GoogleDrive:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/GoogleDrive.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleDrive/GoogleDrive.yaml
+    interval: 86400
+
+  YouTube:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/YouTube.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube_No_Resolve.yaml
+    interval: 86400
+
+  Google:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Google.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google_No_Resolve.yaml
+    interval: 86400
+
+  Spotify:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Spotify.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify_No_Resolve.yaml
+    interval: 86400
+
+  Netflix:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Netflix.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix_No_Resolve.yaml
+    interval: 86400
+
+  Disney:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Disney.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml
+    interval: 86400
+
+  Ecommerce:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/Ecommerce.list
+    url: https://gh.5993.top/raw.githubusercontent.com/LI5ee3/Rules/refs/heads/main/Surge/E_commerce.list
+    interval: 86400
+
+  PayPal:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/PayPal.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml
+    interval: 86400
+
+  OneDriveRules:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/OneDriveRules.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OneDrive/OneDrive.yaml
+    interval: 86400
+
+  Xbox:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Xbox.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Xbox/Xbox.yaml
+    interval: 86400
+
+  Microsoft:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Microsoft.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml
+    interval: 86400
+
+  Facebook:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Facebook.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook_No_Resolve.yaml
+    interval: 86400
+
+  Telegram:
+    type: http
+    behavior: classical
+    format: text
+    path: ./ruleset/Telegram.list
+    url: https://gh.5993.top/raw.githubusercontent.com/Repcz/Tool/X/mihomo/Rules/Telegram.list
+    interval: 86400
+
+  WhatsApp:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/WhatsApp.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Whatsapp/Whatsapp_No_Resolve.yaml
+    interval: 86400
+
+  SteamRules:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/SteamRules.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam_No_Resolve.yaml
+    interval: 86400
+
+  Rockstar:
+    type: http
+    behavior: classical
+    format: yaml
+    path: ./ruleset/Rockstar.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Rockstar/Rockstar.yaml
+    interval: 86400
+
+  Proxy:
+    type: http
+    behavior: domain
+    format: yaml
+    path: ./ruleset/Proxy.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt
+    interval: 86400
+
+  Direct:
+    type: http
+    behavior: domain
+    format: yaml
+    path: ./ruleset/Direct.yaml
+    url: https://gh.5993.top/raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt
+    interval: 86400
+
+# ===== 分流规则 =====
+rules:
+  # > 局域网地址
+  - RULE-SET,Lan,🀄️ 大陆直连
+  # > Adobe
+  - RULE-SET,Adobe,网络净化
+  # > 个人规则集
+  - RULE-SET,MyDIRECT,🀄️ 大陆直连
+  # 补齐 DIRECT.list 末尾 Surge DEST-PORT 语法（Mihomo 使用 DST-PORT）
+  - AND,((DST-PORT,5223),(IP-CIDR,17.0.0.0/8,no-resolve)),🀄️ 大陆直连
+  - RULE-SET,MySG,🇸🇬 新加坡节点
+  - RULE-SET,MyUS,🇺🇲 美国节点
+  - RULE-SET,MyHK,🇭🇰 香港节点
+  # > T-Mobile WiFi Calling
+  - RULE-SET,TMobile,🇺🇸 RackNerd_SS
+  # > 苹果服务
+  - RULE-SET,AppleIntelligence,🇺🇲 美国节点
+  - RULE-SET,AppleDownload,🀄️ 大陆直连
+  - RULE-SET,iCloud,🇺🇲 美国节点
+  - RULE-SET,Apple,苹果服务
+  # > 游戏下载 & PT
+  - RULE-SET,XboxDownload,🀄️ 大陆直连
+  - RULE-SET,GameDownload,🀄️ 大陆直连
+  - RULE-SET,SteamCN,🀄️ 大陆直连
+  - RULE-SET,PrivateTracker,🀄️ 大陆直连
+  - RULE-SET,Download,🀄️ 大陆直连
+  # > AI
+  - RULE-SET,Anthropic,🇺🇲 美国节点
+  - RULE-SET,GoogleAI,🇺🇲 美国节点
+  - RULE-SET,OpenAI,🇺🇲 美国节点
+  # > Google
+  - RULE-SET,GoogleDrive,🇭🇰 香港节点
+  - RULE-SET,YouTube,🇺🇲 美国节点
+  - RULE-SET,Google,🇺🇲 美国节点
+  # > 流媒体
+  - RULE-SET,Spotify,🇭🇰 香港节点
+  - RULE-SET,Netflix,🇸🇬 新加坡节点
+  - RULE-SET,Disney,🇸🇬 新加坡节点
+  # > 电商平台
+  - RULE-SET,Ecommerce,电商平台
+  # > Paypal
+  - RULE-SET,PayPal,Paypal
+  # > 微软 & Xbox
+  - RULE-SET,OneDriveRules,OneDrive
+  - RULE-SET,Xbox,🇭🇰 香港节点
+  - RULE-SET,Microsoft,🇭🇰 香港节点
+  # > 社交平台
+  - RULE-SET,Facebook,🇺🇲 美国节点
+  - RULE-SET,Telegram,🇯🇵 日本节点
+  - RULE-SET,WhatsApp,🇺🇲 美国节点
+  # > 游戏平台
+  - RULE-SET,SteamRules,Steam
+  - RULE-SET,Rockstar,游戏平台
+  # > Proxy
+  - RULE-SET,Proxy,节点选择
+  # > 中国大陆
+  - RULE-SET,Direct,🀄️ 大陆直连
+  - GEOIP,CN,🀄️ 大陆直连,no-resolve
+  # > 兜底规则
+  - MATCH,节点选择
