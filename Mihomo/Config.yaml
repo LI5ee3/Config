@@ -584,14 +584,6 @@ rule-providers:
     url: https://gh.5993.top/raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/clash/openai.yaml
     interval: 86400
 
-  GoogleDrive:
-    type: http
-    behavior: classical
-    format: yaml
-    path: ./ruleset/GoogleDrive.yaml
-    url: https://gh.5993.top/raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleDrive/GoogleDrive.yaml
-    interval: 86400
-
   YouTube:
     type: http
     behavior: classical
@@ -759,7 +751,6 @@ rules:
   - RULE-SET,GoogleAI,🇺🇲 美国节点
   - RULE-SET,OpenAI,🇺🇲 美国节点
   # > Google
-  - RULE-SET,GoogleDrive,🇭🇰 香港节点
   - RULE-SET,YouTube,🇺🇲 美国节点
   - RULE-SET,Google,🇺🇲 美国节点
   # > 流媒体
